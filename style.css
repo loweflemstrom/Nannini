@@ -1667,10 +1667,10 @@ body.page-mode .page-view .text-link,
   }
 }
 
-/* Keep the original portrait orientation and shift Michael into view on mobile. */
+/* Keep the photo unmirrored and frame Michael on the left on mobile. */
 @media (max-width: 800px) {
   body.page-mode .page-view[data-view="home"] .hero-image {
     transform: none;
-    object-position: 70% top;
+    object-position: 95% top;
   }
 }
