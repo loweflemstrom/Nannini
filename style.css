@@ -1561,15 +1561,15 @@ body.page-mode .page-view .text-link,
   .site-header { position: relative; }
   .site-header .spotify-header {
     display: inline-flex !important;
-    position: absolute !important;
-    right: 72px !important;
-    top: 50% !important;
-    transform: translateY(-50%);
-    z-index: 15;
+    position: static !important;
+    transform: none !important;
+    z-index: auto;
     align-items: center;
     justify-content: center;
     width: 30px;
     height: 34px;
+    margin-left: 4px;
+    flex: none;
   }
   .site-header .spotify-header svg { width: 26px !important; height: 26px !important; }
   .site-header > .main-nav { display: none !important; }
