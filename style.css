@@ -1666,3 +1666,10 @@ body.page-mode .page-view .text-link,
     z-index: 1101 !important;
   }
 }
+
+/* Reframe the mirrored homepage portrait on narrow screens. */
+@media (max-width: 800px) {
+  body.page-mode .page-view[data-view="home"] .hero-image {
+    object-position: 88% top;
+  }
+}
