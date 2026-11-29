@@ -1035,3 +1035,24 @@ body.page-mode .page-view[data-view="kontakt"] .contact-form textarea {
 @media (prefers-reduced-motion: reduce) {
   body.page-mode .page-view { transition: none !important; }
 }
+
+
+/* Full-screen customer reviews overlay and persistent launcher. */
+.reviews-launcher{position:fixed;z-index:1001;right:22px;bottom:22px;padding:14px 22px;border:1px solid #252522;background:#252522;color:#fff;font:600 12px var(--sans);letter-spacing:.04em;box-shadow:0 8px 28px rgba(0,0,0,.22);cursor:pointer;}
+.reviews-launcher:hover,.reviews-launcher:focus-visible{background:#4a4944;outline:2px solid #fff;outline-offset:3px;}
+.reviews-overlay{position:fixed;z-index:2000;inset:0;display:none;width:100vw;height:100vh;height:100dvh;overflow-y:auto;background:#e9e8e3;color:var(--ink);}
+.reviews-overlay.is-open{display:block;}
+.reviews-overlay-content{min-height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(42px,7vh,82px) clamp(18px,7vw,110px);}
+.reviews-overlay .reviews-section{width:100%;max-width:1400px;min-height:min(760px,82vh);margin:0;padding:clamp(24px,5vw,70px);grid-template-columns:.8fr 1.2fr;align-items:center;gap:clamp(25px,7vw,100px);}
+.reviews-overlay .review-window{height:min(62vh,560px);}
+.reviews-close{position:fixed;z-index:2;top:18px;right:22px;width:48px;height:48px;border:1px solid #77766e;border-radius:50%;background:#f4f3ef;color:#252522;font:300 32px/1 var(--sans);cursor:pointer;}
+body.reviews-open{overflow:hidden!important;}
+@media(max-width:800px){
+  .reviews-launcher{right:12px;bottom:12px;padding:12px 16px;font-size:11px;}
+  .reviews-overlay-content{padding:0;align-items:stretch;}
+  .reviews-overlay .reviews-section{min-height:100%;max-width:none;margin:0;padding:76px 7% 35px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:20px;}
+  .reviews-overlay .reviews-heading h2{font-size:clamp(36px,10vw,48px);}
+  .reviews-overlay .drag-hint{margin-top:10px;}
+  .reviews-overlay .review-window{height:48vh;min-height:260px;}
+  .reviews-close{top:12px;right:12px;width:42px;height:42px;}
+}
