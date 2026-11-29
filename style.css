@@ -1685,3 +1685,16 @@ body.page-mode .page-view .text-link,
     object-position: 75% top;
   }
 }
+
+
+/* About Micke uses the hero concert backdrop and tonal falloff, with Michael removed. */
+body.page-mode .page-view[data-view="om"] {
+  background-image:
+    linear-gradient(90deg,
+      rgba(32,32,30,.88) 0%, rgba(41,41,39,.82) 31%, rgba(119,117,111,.68) 43%,
+      rgba(216,215,209,.78) 53%, rgba(244,243,239,.94) 70%, rgba(244,243,239,.98) 100%),
+    url("assets/hero-background-clean.jpg") !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center 42% !important;
+  background-repeat: no-repeat !important;
+}
