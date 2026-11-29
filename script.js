@@ -180,8 +180,37 @@
     }
   });
 
-  const windowEl = document.querySelector('#review-window');
-  const track = document.querySelector('#review-track');
+
+  // Global customer reviews overlay, injected on every page.
+  const reviewsMarkup = `<section class="reviews-section" aria-labelledby="reviews-title">
+    <div class="reviews-heading"><p class="eyebrow">Röster från kvällen</p><h2 id="reviews-title">Vad mina kunder<br>tar med sig.</h2><div class="drag-hint"><span>Fler omdömen</span><b aria-hidden="true">↕</b></div></div>
+    <div class="review-window" id="review-window" tabindex="0" aria-label="Recensioner, dra eller använd piltangenterna"><div class="review-track" id="review-track">
+      <article class="review-card"><div class="stars">★★★★★</div><blockquote>”Micke Nannini gjorde succé igår! Först två fina låtar i kyrkan och sedan spelade han på minnesstunden till kaffet. Trots att det var en begravning gjorde han otroligt bra ifrån sig. Micke fick folk att skratta, gunga armkrok, sjunga med och lyssna på kul och trevlig musik – en riktigt bra show. Vi i familjen var otroligt nöjda och fick mycket beröm. Flera sa att det var den bästa begravningsmottagningen de varit på. Jag sparar hans nummer – han skulle passa så bra på en fest eller liknande tillställning!”</blockquote><p><b>Håkan &amp; Rune</b><span>Begravning · Minnesstund</span></p></article>
+      <article class="review-card"><div class="stars">★★★★★</div><blockquote>”Vi var på jakt efter en trubadur till vårt bröllop i en loge i Täby och hittade Leo Beck, som tipsade om Michael Nannini. Wow, vilken underhållning han bjöd på! Under mingeltillställningen underhöll han med blandade melodier och skönsång. När det var dags för middagen sjöng vi bland annat allsång, där han bjöd in alla gäster att medverka i texterna. Alla kände sig sedda, och han gjorde det på ett oerhört professionellt sätt med ett leende på läpparna! Hans sångröst passar i de flesta musikgenrer och han är fantastiskt skicklig på gitarren. Denna trubadur gjorde verkligen det där ”lilla extra” under hela kvällen och satte guldkant på hela bröllopsfesten. Michael Nannini är en glädjespridare och spexare med en fantastisk förmåga att ta sig an både humoristiska visor och romantiska melodier, där vi alla smälte – det kallar vi ett proffs!”</blockquote><p><b>Tone</b><span>Bröllop</span></p></article>
+      <article class="review-card"><div class="stars">★★★★★</div><blockquote>”Micke Nannini levererade underhållning på toppnivå! Riktigt fin röst, duktig gitarrist och spelar dessutom munspel. Underbart att se vänner och familj dansa och sjunga med till allt från ”Kung för en dag” till ”800 grader”. Festen kommer att vara minnesvärd länge för oss och våra gäster. Micke levererar över förväntan, vilket gav extra stjärnglans till vår festkväll.”</blockquote><p><b>Hannah F.</b><span>Fest</span></p></article>
+    </div><div class="review-fade"></div></div>
+  </section>`;
+  const reviewsButton = document.createElement("button");
+  reviewsButton.className = "reviews-launcher";
+  reviewsButton.type = "button";
+  reviewsButton.textContent = "Kundomdömen";
+  reviewsButton.setAttribute("aria-haspopup", "dialog");
+  document.body.append(reviewsButton);
+  const reviewsOverlay = document.createElement("div");
+  reviewsOverlay.className = "reviews-overlay";
+  reviewsOverlay.setAttribute("role", "dialog");
+  reviewsOverlay.setAttribute("aria-modal", "true");
+  reviewsOverlay.setAttribute("aria-label", "Vad mina kunder tar med sig");
+  reviewsOverlay.innerHTML = `<button class="reviews-close" type="button" aria-label="Stäng kundomdömen">×</button><div class="reviews-overlay-content">${reviewsMarkup}</div>`;
+  document.body.append(reviewsOverlay);
+  const closeReviews = () => { reviewsOverlay.classList.remove("is-open"); document.body.classList.remove("reviews-open"); reviewsButton.focus(); };
+  reviewsButton.addEventListener("click", () => { reviewsOverlay.classList.add("is-open"); document.body.classList.add("reviews-open"); reviewsOverlay.querySelector(".reviews-close").focus(); });
+  reviewsOverlay.querySelector(".reviews-close").addEventListener("click", closeReviews);
+  reviewsOverlay.addEventListener("click", event => { if (event.target === reviewsOverlay) closeReviews(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && reviewsOverlay.classList.contains("is-open")) closeReviews(); });
+
+  const windowEl = reviewsOverlay.querySelector("#review-window");
+  const track = reviewsOverlay.querySelector("#review-track");
   if (windowEl && track) {
     const originals = [...track.children];
     originals.forEach(card => track.append(card.cloneNode(true)));
@@ -189,16 +218,14 @@
     const limit = () => track.scrollHeight / 2;
     const paint = () => { track.style.transform = `translateY(${-offset}px)`; };
     const pause = () => { pausedUntil = performance.now() + 3600; };
-    const down = y => { dragging = true; startY = y; startOffset = offset; pause(); windowEl.classList.add('dragging'); };
+    const down = y => { dragging = true; startY = y; startOffset = offset; pause(); windowEl.classList.add("dragging"); };
     const move = y => { if (!dragging) return; offset = (startOffset - (y - startY) + limit()) % limit(); paint(); };
-    const up = () => { dragging = false; windowEl.classList.remove('dragging'); };
-    windowEl.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; windowEl.setPointerCapture(e.pointerId); down(e.clientY); });
-    windowEl.addEventListener('pointermove', e => move(e.clientY));
-    windowEl.addEventListener('pointerup', up);
-    windowEl.addEventListener('pointercancel', up);
-    windowEl.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); offset = (offset + (e.key === 'ArrowDown' ? 48 : -48) + limit()) % limit(); paint(); pause(); }
-    });
+    const up = () => { dragging = false; windowEl.classList.remove("dragging"); };
+    windowEl.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; windowEl.setPointerCapture(e.pointerId); down(e.clientY); });
+    windowEl.addEventListener("pointermove", e => move(e.clientY));
+    windowEl.addEventListener("pointerup", up);
+    windowEl.addEventListener("pointercancel", up);
+    windowEl.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); offset = (offset + (e.key === "ArrowDown" ? 48 : -48) + limit()) % limit(); paint(); pause(); } });
     let last = performance.now();
     const tick = now => { const delta = Math.min(now - last, 50); last = now; if (!dragging && now > pausedUntil) { offset = (offset + delta * 0.014 + limit()) % limit(); paint(); } requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
