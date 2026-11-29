@@ -1700,14 +1700,37 @@ body.page-mode .page-view[data-view="om"] {
 }
 
 
-/* Own material mobile view: use the extended panorama as one continuous image,
-   with no overlaid duplicate portrait. */
+/* Own material image and player now travel together inside the sliding page. */
 @media (max-width: 800px) {
   body.page-mode .page-stage:has(.page-view[data-view="eget-material"].is-active)::before {
-    background-size: 100% 100%, 100% auto !important;
+    content: none !important;
+    background: none !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music {
+    position: relative;
+    background-image:
+      linear-gradient(180deg, rgba(244,243,239,.02) 0%, rgba(244,243,239,.04) 48%, rgba(244,243,239,.78) 72%, #f4f3ef 100%),
+      url("own-music-panorama.png") !important;
+    background-size: 100% 100%, cover !important;
     background-position: center, center top !important;
+    background-repeat: no-repeat !important;
+    padding: 12px 7% 14px !important;
+    gap: 8px !important;
   }
   body.page-mode .page-view[data-view="eget-material"] .own-music-portrait {
     display: none !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-player {
+    padding: 10px !important;
+    background: rgba(244,243,239,.86) !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-title {
+    margin: 0 0 4px !important;
+    font-size: clamp(27px, 7vw, 34px) !important;
+    line-height: 1.05 !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-player .player-card {
+    padding: 0 !important;
+    gap: 8px !important;
   }
 }
