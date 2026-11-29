@@ -195,7 +195,8 @@
   reviewsButton.type = "button";
   reviewsButton.textContent = "Kundomdömen";
   reviewsButton.setAttribute("aria-haspopup", "dialog");
-  document.body.append(reviewsButton);
+  const contactBar = document.querySelector(".site-contact-bar");
+  (contactBar || document.body).append(reviewsButton);
   const reviewsOverlay = document.createElement("div");
   reviewsOverlay.className = "reviews-overlay";
   reviewsOverlay.setAttribute("role", "dialog");
@@ -211,24 +212,23 @@
 
   const windowEl = reviewsOverlay.querySelector("#review-window");
   const track = reviewsOverlay.querySelector("#review-track");
+  let reviewAnimationStarted = false;
   if (windowEl && track) {
     const originals = [...track.children];
-    originals.forEach(card => track.append(card.cloneNode(true)));
-    let offset = 0, dragging = false, startY = 0, startOffset = 0, pausedUntil = 0;
-    const limit = () => track.scrollHeight / 2;
-    const paint = () => { track.style.transform = `translateY(${-offset}px)`; };
-    const pause = () => { pausedUntil = performance.now() + 3600; };
+    let offset = 0, dragging = false, startY = 0, startOffset = 0, pausedUntil = 0, last = 0, loopHeight = 0;
+    const measure = () => { loopHeight = originals.reduce((height, card) => height + card.getBoundingClientRect().height, 0); return loopHeight; };
+    const paint = () => { track.style.transform = "translateY(" + (-offset) + "px)"; };
+    const pause = () => { pausedUntil = performance.now() + 2800; };
     const down = y => { dragging = true; startY = y; startOffset = offset; pause(); windowEl.classList.add("dragging"); };
-    const move = y => { if (!dragging) return; offset = (startOffset - (y - startY) + limit()) % limit(); paint(); };
+    const move = y => { if (!dragging || !loopHeight) return; offset = (startOffset - (y - startY) + loopHeight) % loopHeight; paint(); };
     const up = () => { dragging = false; windowEl.classList.remove("dragging"); };
     windowEl.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; windowEl.setPointerCapture(e.pointerId); down(e.clientY); });
     windowEl.addEventListener("pointermove", e => move(e.clientY));
-    windowEl.addEventListener("pointerup", up);
-    windowEl.addEventListener("pointercancel", up);
-    windowEl.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); offset = (offset + (e.key === "ArrowDown" ? 48 : -48) + limit()) % limit(); paint(); pause(); } });
-    let last = performance.now();
-    const tick = now => { const delta = Math.min(now - last, 50); last = now; if (!dragging && now > pausedUntil) { offset = (offset + delta * 0.014 + limit()) % limit(); paint(); } requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
+    windowEl.addEventListener("pointerup", up); windowEl.addEventListener("pointercancel", up);
+    windowEl.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!loopHeight) measure(); offset = (offset + (e.key === "ArrowDown" ? 48 : -48) + loopHeight) % loopHeight; paint(); pause(); } });
+    const tick = now => { const delta = Math.min(now - last, 50); last = now; if (!dragging && now > pausedUntil && loopHeight) { offset = (offset + delta * 0.025) % loopHeight; paint(); } requestAnimationFrame(tick); };
+    const startAutoScroll = () => { if (reviewAnimationStarted) return; reviewAnimationStarted = true; requestAnimationFrame(() => { measure(); originals.forEach(card => track.append(card.cloneNode(true))); measure(); last = performance.now(); requestAnimationFrame(tick); }); };
+    reviewsButton.addEventListener("click", startAutoScroll);
   }
 
   document.querySelector('#contact-form')?.addEventListener('submit', event => {
