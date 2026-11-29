@@ -1070,3 +1070,42 @@ body.page-mode .site-contact-bar .reviews-launcher{margin-left:2px;padding:8px 9
 .reviews-overlay .reviews-section{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%!important;max-width:none!important;min-height:100dvh!important;margin:0!important;padding:76px 7% 35px!important;gap:20px;}
 .reviews-overlay .reviews-heading,.reviews-overlay .review-window{width:100%;min-width:0;}.reviews-overlay .review-window{height:52dvh;min-height:280px;}
 }
+
+/* Clear return navigation for the customer reviews overlay. */
+.reviews-back {
+  position: fixed;
+  z-index: 5;
+  top: 18px;
+  left: 22px;
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 12px 22px;
+  border: 1px solid #252522;
+  border-radius: 2px;
+  background: #252522;
+  color: #fff;
+  font: 600 15px/1.2 var(--sans);
+  letter-spacing: .01em;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16);
+  cursor: pointer;
+}
+.reviews-back span:first-child { font-size: 25px; line-height: .8; }
+.reviews-back:hover,.reviews-back:focus-visible {
+  background: #4a4944;
+  outline: 3px solid rgba(37,37,34,.22);
+  outline-offset: 3px;
+}
+@media(max-width:800px) {
+  .reviews-back {
+    top: 10px;
+    left: 10px;
+    min-height: 50px;
+    gap: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .reviews-overlay .reviews-section { padding-top: 86px !important; }
+}
