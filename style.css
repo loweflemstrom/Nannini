@@ -1149,3 +1149,253 @@ body.page-mode .site-contact-bar .reviews-launcher{margin-left:2px;padding:8px 9
     font-size: 14px !important;
   }
 }
+
+
+/* 2026 mobile refinement: one consistent viewport frame across all views. */
+@media (max-width: 800px) {
+  body.page-mode .page-stage {
+    height: calc(100svh - 160px) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  body.page-mode .page-view {
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+  body.page-mode .page-view > section,
+  body.page-mode .page-view > .hero {
+    min-height: 0;
+  }
+
+  /* Home: remove the former empty lower band and strengthen text contrast. */
+  body.page-mode .page-view[data-view="home"] .hero {
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  body.page-mode .page-view[data-view="home"] .hero-shade {
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.52) 56%, rgba(0,0,0,.12) 100%),
+      linear-gradient(0deg, rgba(0,0,0,.48) 0%, transparent 58%);
+  }
+  body.page-mode .page-view[data-view="home"] .hero-content {
+    left: 7%;
+    right: 7%;
+    bottom: 6%;
+    top: auto;
+    transform: none;
+  }
+  body.page-mode .page-view[data-view="home"] .hero h1 {
+    text-shadow: 0 2px 16px rgba(0,0,0,.48);
+  }
+  body.page-mode .page-view[data-view="home"] .hero-copy {
+    color: #fff;
+    text-shadow: 0 1px 9px rgba(0,0,0,.8);
+  }
+
+  /* About: guitar is the visual boundary; copy sits in the light right-hand field. */
+  body.page-mode .page-view[data-view="om"] {
+    background-image: linear-gradient(90deg, #242422 0%, #55534e 25%, #d9d8d3 48%, #f4f3ef 68%, #f4f3ef 100%) !important;
+    background-color: #f4f3ef;
+  }
+  body.page-mode .page-view[data-view="om"] .intro {
+    position: relative;
+    width: 100%;
+    height: 100% !important;
+    min-height: 0;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-image-placeholder { display: none; }
+  body.page-mode .page-view[data-view="om"] .intro-guitar {
+    position: absolute;
+    z-index: 2;
+    left: -5%;
+    top: 8%;
+    width: 62%;
+    height: 84%;
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    right: 5%;
+    width: 47%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    color: #22221f;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy h2 {
+    margin: 0 0 12px;
+    font-size: clamp(23px, 6.2vw, 32px);
+    line-height: 1.08;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy .trust-statement {
+    margin: 0 0 10px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #33322f;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy .lead {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.42;
+    color: #45443f;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-promise,
+  body.page-mode .page-view[data-view="om"] .intro-copy .text-link { display: none; }
+
+  /* Melodifestivalen: photograph above, all copy in the light panel below. */
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-feature {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: #f4f3ef !important;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-photo {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: 53% !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%) !important;
+    mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%) !important;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-photo img {
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+    object-position: center 34% !important;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-feature::after {
+    background: linear-gradient(180deg, transparent 38%, rgba(244,243,239,.55) 51%, #f4f3ef 66%) !important;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-copy {
+    position: absolute !important;
+    top: auto !important;
+    right: 7% !important;
+    bottom: 5% !important;
+    left: 7% !important;
+    width: 86% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    color: #22221f !important;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-copy h2 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 7.4vw, 36px) !important;
+    line-height: 1.05;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-copy > p {
+    margin: 0;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: #45443f !important;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-youtube-badge {
+    margin-top: 8px;
+  }
+
+  /* Own material: player anchored in the same viewport; no reserved blank footer area. */
+  body.page-mode .page-view[data-view="eget-material"] .own-music {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 18px 7% 22px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    overflow: hidden;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-portrait {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 58% !important;
+    object-position: center 27% !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%) !important;
+    mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%) !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-player {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    background: rgba(244,243,239,.94) !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-title {
+    margin: 0 0 8px !important;
+    font-size: clamp(30px, 8vw, 38px) !important;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .events-section {
+    height: 100%;
+    min-height: 0;
+    padding: 22px 7% 16px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .section-heading {
+    margin: 0 0 14px;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .section-heading .eyebrow {
+    font-size: 10px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .event-cards {
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 9px !important;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .event-card {
+    height: clamp(92px, 17vh, 132px) !important;
+    min-height: 0;
+  }
+}
+
+/* All event detail pages share the same frame as the main mobile views. */
+.event-detail-page main {
+  position: relative;
+  height: calc(100svh - 168px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+.event-detail-page main > .hero,
+.event-detail-page main.other-events-main > .other-events-hero {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+.event-detail-page .hero-content { z-index: 3; }
+.event-back {
+  position: absolute;
+  z-index: 20;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 16px;
+  background: rgba(25,25,23,.88);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.72);
+  text-decoration: none;
+  font: 600 13px/1.2 var(--sans);
+  box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+.event-back span { font-size: 22px; line-height: .8; }
+.event-back:hover,.event-back:focus-visible { background: #44433f; outline: 2px solid #fff; outline-offset: 2px; }
+@media(max-width:800px) {
+  .event-detail-page main { height: calc(100svh - 160px) !important; }
+  .event-back { top: 12px; left: 12px; min-height: 44px; padding: 9px 13px; font-size: 12px; }
+}
