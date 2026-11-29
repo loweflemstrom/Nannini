@@ -925,10 +925,14 @@ body.page-mode .page-view[data-view="kontakt"] .contact-form textarea {
     align-items: center;
     text-align: left;
   }
+  body.page-mode .dropdown-menu {
+    padding-left: 0;
+  }
   body.page-mode .dropdown-menu a {
     display: block;
     min-height: 38px;
-    padding: 9px 12px;
+    padding: 9px 0;
+    text-align: left;
   }
   body.page-mode .page-stage {
     height: calc(100svh - 145px);
