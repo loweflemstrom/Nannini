@@ -934,6 +934,13 @@ body.page-mode .page-view[data-view="kontakt"] .contact-form textarea {
     padding: 9px 0;
     text-align: left;
   }
+  body.page-mode .main-nav > .dropdown > .dropdown-toggle,
+  body.page-mode .main-nav > a,
+  body.page-mode .main-nav .dropdown-menu a {
+    padding-left: 6px !important;
+    margin-left: 0 !important;
+    text-align: left !important;
+  }
   body.page-mode .page-stage {
     height: calc(100svh - 145px);
     min-height: 0;
