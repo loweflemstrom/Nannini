@@ -1527,3 +1527,142 @@ body.page-mode .site-contact-bar .reviews-launcher{margin-left:2px;padding:8px 9
     box-shadow: 0 6px 20px rgba(0,0,0,.28) !important;
   }
 }
+
+
+/* Typography and interaction refinements requested after mobile review. */
+body.page-mode .page-view p:not(.eyebrow),
+.event-detail-page .hero-copy,
+.reviews-overlay .review-card p {
+  font-family: var(--serif) !important;
+}
+body.page-mode .page-view .button,
+body.page-mode .page-view .text-link,
+.event-detail-page .event-back,
+.reviews-back,
+.site-header button,
+.site-header a {
+  font-family: var(--sans);
+}
+/* Enlarge diagonal arrows without changing the typeface of their controls. */
+.text-link span,
+.button span,
+.event-back span,
+.reviews-back span:first-child {
+  font-size: 1.35em !important;
+  line-height: 1 !important;
+}
+.site-header .track-skip svg { width: 22px; height: 22px; }
+.site-header .header-player-toggle svg { width: 36px; height: 36px; }
+.site-header .track-skip { width: 28px; min-width: 28px; }
+.site-header .header-player-toggle { width: 42px; height: 46px; }
+
+/* Spotify remains a separate visible header control on narrow portrait screens. */
+@media (max-width: 800px) {
+  .site-header { position: relative; }
+  .site-header .spotify-header {
+    display: inline-flex !important;
+    position: absolute !important;
+    right: 72px !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    z-index: 15;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 34px;
+  }
+  .site-header .spotify-header svg { width: 26px !important; height: 26px !important; }
+  .site-header > .main-nav { display: none !important; }
+  .site-header > .main-nav.open { display: flex !important; }
+}
+
+/* About Micke: remove the accidental mirrored hero portrait from the background.
+   Keep the tonal split and place the enlarged guitar precisely across its seam. */
+@media (max-width: 800px) {
+  body.page-mode .page-view[data-view="om"] {
+    background-color: #f4f3ef !important;
+    background-image: linear-gradient(90deg,
+      #20201e 0%, #292927 31%, #77756f 43%,
+      #d8d7d1 53%, #f4f3ef 70%, #f4f3ef 100%) !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-guitar {
+    left: -10% !important;
+    top: 4% !important;
+    width: 82% !important;
+    height: 92% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy {
+    right: 4% !important;
+    width: 46% !important;
+    padding-left: 14px !important;
+    top: 50% !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,.25);
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy h2 {
+    font-size: clamp(24px, 6.4vw, 34px) !important;
+    line-height: 1.1 !important;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy .trust-statement,
+  body.page-mode .page-view[data-view="om"] .intro-copy .lead {
+    font-size: clamp(14px, 3.8vw, 17px) !important;
+    line-height: 1.48 !important;
+  }
+}
+
+/* Own material portrait: preserve the original orientation and proportions.
+   Shift the crop to show the seated figure correctly, then feather the right edge. */
+@media (max-width: 800px) {
+  body.page-mode .page-view[data-view="eget-material"] .own-music-portrait {
+    object-fit: cover !important;
+    object-position: 42% 28% !important;
+    transform: none !important;
+    -webkit-mask-image:
+      linear-gradient(90deg, #000 0%, #000 43%, rgba(0,0,0,.78) 60%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 66%, transparent 100%) !important;
+    mask-image:
+      linear-gradient(90deg, #000 0%, #000 43%, rgba(0,0,0,.78) 60%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 66%, transparent 100%) !important;
+    mask-composite: intersect;
+  }
+}
+
+/* Event detail controls: consistent baseline, transparent glass-like return button,
+   and a deliberate gap above the contact bar on every event page. */
+.event-detail-page .event-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  font: 600 13px/1.2 var(--sans) !important;
+  background: rgba(25,25,23,.42) !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+.event-detail-page .event-back span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 23px !important;
+  line-height: 1 !important;
+}
+@media (max-width: 800px) {
+  .event-detail-page .event-back {
+    position: fixed !important;
+    top: auto !important;
+    right: 12px !important;
+    bottom: 62px !important;
+    left: auto !important;
+    min-height: 46px !important;
+    padding: 10px 15px !important;
+    z-index: 1101 !important;
+  }
+}
