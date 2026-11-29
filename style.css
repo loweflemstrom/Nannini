@@ -1698,3 +1698,16 @@ body.page-mode .page-view[data-view="om"] {
   background-position: center, center 42% !important;
   background-repeat: no-repeat !important;
 }
+
+
+/* Own material mobile view: use the extended panorama as one continuous image,
+   with no overlaid duplicate portrait. */
+@media (max-width: 800px) {
+  body.page-mode .page-stage:has(.page-view[data-view="eget-material"].is-active)::before {
+    background-size: 100% 100%, 100% auto !important;
+    background-position: center, center top !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-portrait {
+    display: none !important;
+  }
+}
