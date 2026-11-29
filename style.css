@@ -1667,9 +1667,10 @@ body.page-mode .page-view .text-link,
   }
 }
 
-/* Reframe the mirrored homepage portrait on narrow screens. */
+/* Keep the original portrait orientation and shift Michael into view on mobile. */
 @media (max-width: 800px) {
   body.page-mode .page-view[data-view="home"] .hero-image {
-    object-position: 88% top;
+    transform: none;
+    object-position: 70% top;
   }
 }
