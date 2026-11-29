@@ -202,11 +202,11 @@
   reviewsOverlay.setAttribute("role", "dialog");
   reviewsOverlay.setAttribute("aria-modal", "true");
   reviewsOverlay.setAttribute("aria-label", "Vad mina kunder tar med sig");
-  reviewsOverlay.innerHTML = `<button class="reviews-close" type="button" aria-label="Stäng kundomdömen">×</button><div class="reviews-overlay-content">${reviewsMarkup}</div>`;
+  reviewsOverlay.innerHTML = `<button class="reviews-back" type="button"><span aria-hidden="true">←</span><span>Tillbaka till sidan</span></button><div class="reviews-overlay-content">${reviewsMarkup}</div>`;
   document.body.append(reviewsOverlay);
   const closeReviews = () => { reviewsOverlay.classList.remove("is-open"); document.body.classList.remove("reviews-open"); reviewsButton.focus(); };
-  reviewsButton.addEventListener("click", () => { reviewsOverlay.classList.add("is-open"); document.body.classList.add("reviews-open"); reviewsOverlay.querySelector(".reviews-close").focus(); });
-  reviewsOverlay.querySelector(".reviews-close").addEventListener("click", closeReviews);
+  reviewsButton.addEventListener("click", () => { reviewsOverlay.classList.add("is-open"); document.body.classList.add("reviews-open"); reviewsOverlay.querySelector(".reviews-back").focus(); });
+  reviewsOverlay.querySelector(".reviews-back").addEventListener("click", closeReviews);
   reviewsOverlay.addEventListener("click", event => { if (event.target === reviewsOverlay) closeReviews(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && reviewsOverlay.classList.contains("is-open")) closeReviews(); });
 
