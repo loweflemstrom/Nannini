@@ -2045,3 +2045,18 @@ body.page-mode .page-view[data-view="om"] {
     margin-left: 14px !important;
   }
 }
+
+/* Place the homepage copy in the open space beside Michael in landscape. */
+@media (orientation: landscape) and (max-height: 600px) {
+  body.page-mode .page-view[data-view="home"] .hero-content {
+    left: 53% !important;
+    right: 5% !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    max-width: 540px !important;
+  }
+  body.page-mode .page-view[data-view="home"] .hero-content .button {
+    max-width: 100% !important;
+  }
+}
