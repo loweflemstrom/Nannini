@@ -1787,3 +1787,13 @@ body.page-mode .page-view[data-view="om"] {
 .button-light {
   border-radius: 999px;
 }
+
+/* Keep the student hero crop light in portrait orientation. */
+@media (max-width: 800px) and (orientation: portrait) {
+  body.event-detail-page:has(.hero-image[src="studentfest-highres.jpg"]) .hero-image {
+    object-position: 18% center;
+  }
+  body.event-detail-page:has(.hero-image[src="studentfest-highres.jpg"]) .hero-shade {
+    background: linear-gradient(90deg, rgba(30,28,27,.32) 0%, rgba(30,28,27,.14) 50%, rgba(30,28,27,.04) 100%);
+  }
+}
