@@ -2084,10 +2084,8 @@ body.page-mode .page-view[data-view="om"] {
 /* Give every mobile page view the same frame and allow longer pages to scroll. */
 @media (max-width: 800px), (max-height: 600px) {
   body.page-mode .page-view {
-    min-height: 100% !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-    padding-bottom: 100px !important;
     overscroll-behavior-y: auto !important;
     -webkit-overflow-scrolling: touch;
   }
