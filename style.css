@@ -1930,7 +1930,7 @@ body.page-mode .page-view[data-view="om"] {
   }
 }
 
-/* Compact mobile header: keep playback controls from crowding the wordmark. */ landscape navigation
+/* Wide mobile landscape navigation */
 @media (orientation: landscape) and (max-height: 600px) and (min-width: 600px) {
   .site-header {
     height: 66px !important;
