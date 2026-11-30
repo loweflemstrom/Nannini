@@ -2019,3 +2019,29 @@ body.page-mode .page-view[data-view="om"] {
     box-shadow: 0 12px 24px rgba(0,0,0,.12) !important;
   }
 }
+
+/* Align the play and Spotify controls and keep a clear gap between them. */
+@media (max-width: 800px), (max-height: 600px) {
+  .site-header .brand-group,
+  .site-header .header-playback-controls,
+  .site-header > .main-nav {
+    align-items: center !important;
+  }
+  .site-header .header-playback-controls {
+    display: flex !important;
+    height: 40px;
+  }
+  .site-header .brand-group .header-player-toggle,
+  .site-header .brand-group .spotify-header,
+  .site-header > .main-nav .spotify-header {
+    align-self: center !important;
+  }
+  .site-header .brand-group .spotify-header {
+    margin-left: 14px !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 760px) {
+  .site-header .brand-group .spotify-header {
+    margin-left: 14px !important;
+  }
+}
