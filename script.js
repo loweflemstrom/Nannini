@@ -237,9 +237,10 @@
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const eventType = String(data.get('event') || 'Ej angivet');
+    const eventDate = String(data.get('date') || '').trim() || 'Ej angivet';
     const message = String(data.get('message') || '').trim();
     const subject = `Bokningsförfrågan från ${name}`;
-    const body = `Namn: ${name}\nE-post: ${email}\nTyp av evenemang: ${eventType}\n\nMeddelande:\n${message}`;
+    const body = `Namn: ${name}\nE-post: ${email}\nTyp av evenemang: ${eventType}\nDatum: ${eventDate}\n\nMeddelande:\n${message}`;
     document.querySelector('#form-status').textContent = 'Ditt mejlprogram öppnas med förfrågan ifylld. Tryck på Skicka där för att mejlet ska komma fram.';
     window.location.href = `mailto:swepoprecords@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
