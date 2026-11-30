@@ -1743,3 +1743,12 @@ body.page-mode .page-view[data-view="om"] {
     background-position: center, left top !important;
   }
 }
+
+
+
+
+/* Native date and time controls: keep the browser's mobile pickers usable and visible. */
+.date-time-fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:7px;}
+.date-time-fieldset legend{padding:0;font:10px var(--sans);letter-spacing:.08em;color:#55544f;}
+.contact-form input[type="date"],.contact-form input[type="time"]{width:100%;min-height:48px;padding:10px 0;color-scheme:light;cursor:pointer;font-size:16px;}
+.date-time-row{grid-template-columns:1fr;gap:12px;}
