@@ -1788,12 +1788,11 @@ body.page-mode .page-view[data-view="om"] {
   border-radius: 999px;
 }
 
-/* Keep the student hero crop light in portrait orientation. */
+/* Keep the home hero bright in portrait; the narrow mobile breakpoint uses a darker overlay. */
 @media (max-width: 800px) and (orientation: portrait) {
-  body.event-detail-page:has(.hero-image[src="studentfest-highres.jpg"]) .hero-image {
-    object-position: 18% center;
-  }
-  body.event-detail-page:has(.hero-image[src="studentfest-highres.jpg"]) .hero-shade {
-    background: linear-gradient(90deg, rgba(30,28,27,.32) 0%, rgba(30,28,27,.14) 50%, rgba(30,28,27,.04) 100%);
+  body.page-mode .page-view[data-view="home"] .hero-shade {
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,.18) 56%, rgba(0,0,0,.04) 100%),
+      linear-gradient(0deg, rgba(0,0,0,.28) 0%, transparent 58%);
   }
 }
