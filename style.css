@@ -1847,12 +1847,6 @@ body.page-mode .page-view[data-view="om"] {
   }
   body.page-mode .site-header .brand-group .wordmark {
     min-width: 0 !important;
-    font-size: clamp(15px, 4.7vw, 20px) !important;
-    letter-spacing: .035em !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    transform: none !important;
   }
   .site-header .header-playback-controls {
     flex: none !important;
@@ -1872,8 +1866,8 @@ body.page-mode .page-view[data-view="om"] {
     flex: none !important;
   }
   .site-header .brand-group .header-player-toggle svg {
-    width: 29px !important;
-    height: 29px !important;
+    width: 30px !important;
+    height: 30px !important;
   }
   .site-header .brand-group .spotify-header,
   .site-header > .main-nav .spotify-header {
@@ -1931,7 +1925,7 @@ body.page-mode .page-view[data-view="om"] {
 }
 
 /* Wide mobile landscape navigation */
-@media (orientation: landscape) and (max-height: 600px) and (min-width: 600px) {
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 760px) {
   .site-header {
     height: 66px !important;
     min-height: 66px !important;
@@ -1948,10 +1942,6 @@ body.page-mode .page-view[data-view="om"] {
   }
   .site-header .brand-group .wordmark {
     max-width: none !important;
-    font-size: clamp(15px, 2.5vw, 19px) !important;
-    letter-spacing: .035em !important;
-    white-space: nowrap !important;
-    transform: none !important;
   }
   .site-header .brand-group .track-skip {
     display: none !important;
