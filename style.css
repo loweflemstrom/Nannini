@@ -2060,3 +2060,23 @@ body.page-mode .page-view[data-view="om"] {
     max-width: 100% !important;
   }
 }
+
+/* Stack mobile dropdown items so submenu links open below their heading. */
+@media (max-width: 800px), (max-height: 600px) {
+  body.page-mode .site-header > .main-nav.open > .dropdown {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  body.page-mode .site-header > .main-nav.open .dropdown-menu {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 8px 0 0 13px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
