@@ -180,28 +180,55 @@
     }
   });
 
-  const windowEl = document.querySelector('#review-window');
-  const track = document.querySelector('#review-track');
+
+  // Global customer reviews overlay, injected on every page.
+  const reviewsMarkup = `<section class="reviews-section" aria-labelledby="reviews-title">
+    <div class="reviews-heading"><p class="eyebrow">Röster från kvällen</p><h2 id="reviews-title">Vad mina kunder tar med sig.</h2><div class="drag-hint"><span>Fler omdömen</span><b aria-hidden="true">↕</b></div></div>
+    <div class="review-window" id="review-window" tabindex="0" aria-label="Recensioner, dra eller använd piltangenterna"><div class="review-track" id="review-track">
+      <article class="review-card"><div class="stars">★★★★★</div><blockquote>”Micke Nannini gjorde succé igår! Först två fina låtar i kyrkan och sedan spelade han på minnesstunden till kaffet. Trots att det var en begravning gjorde han otroligt bra ifrån sig. Micke fick folk att skratta, gunga armkrok, sjunga med och lyssna på kul och trevlig musik – en riktigt bra show. Vi i familjen var otroligt nöjda och fick mycket beröm. Flera sa att det var den bästa begravningsmottagningen de varit på. Jag sparar hans nummer – han skulle passa så bra på en fest eller liknande tillställning!”</blockquote><p><b>Håkan &amp; Rune</b><span>Begravning · Minnesstund</span></p></article>
+      <article class="review-card"><div class="stars">★★★★★</div><blockquote>”Vi var på jakt efter en trubadur till vårt bröllop i en loge i Täby och hittade Leo Beck, som tipsade om Michael Nannini. Wow, vilken underhållning han bjöd på! Under mingeltillställningen underhöll han med blandade melodier och skönsång. När det var dags för middagen sjöng vi bland annat allsång, där han bjöd in alla gäster att medverka i texterna. Alla kände sig sedda, och han gjorde det på ett oerhört professionellt sätt med ett leende på läpparna! Hans sångröst passar i de flesta musikgenrer och han är fantastiskt skicklig på gitarren. Denna trubadur gjorde verkligen det där ”lilla extra” under hela kvällen och satte guldkant på hela bröllopsfesten. Michael Nannini är en glädjespridare och spexare med en fantastisk förmåga att ta sig an både humoristiska visor och romantiska melodier, där vi alla smälte – det kallar vi ett proffs!”</blockquote><p><b>Tone</b><span>Bröllop</span></p></article>
+      <article class="review-card"><div class="stars">★★★★★</div><blockquote>”Micke Nannini levererade underhållning på toppnivå! Riktigt fin röst, duktig gitarrist och spelar dessutom munspel. Underbart att se vänner och familj dansa och sjunga med till allt från ”Kung för en dag” till ”800 grader”. Festen kommer att vara minnesvärd länge för oss och våra gäster. Micke levererar över förväntan, vilket gav extra stjärnglans till vår festkväll.”</blockquote><p><b>Hannah F.</b><span>Fest</span></p></article>
+    </div><div class="review-fade"></div></div>
+  </section>`;
+  const reviewsButton = document.createElement("button");
+  reviewsButton.className = "reviews-launcher";
+  reviewsButton.type = "button";
+  reviewsButton.textContent = "Kundomdömen";
+  reviewsButton.setAttribute("aria-haspopup", "dialog");
+  const contactBar = document.querySelector(".site-contact-bar");
+  (contactBar || document.body).append(reviewsButton);
+  const reviewsOverlay = document.createElement("div");
+  reviewsOverlay.className = "reviews-overlay";
+  reviewsOverlay.setAttribute("role", "dialog");
+  reviewsOverlay.setAttribute("aria-modal", "true");
+  reviewsOverlay.setAttribute("aria-label", "Vad mina kunder tar med sig");
+  reviewsOverlay.innerHTML = `<button class="reviews-back" type="button"><span aria-hidden="true">←</span><span>Tillbaka till sidan</span></button><div class="reviews-overlay-content">${reviewsMarkup}</div>`;
+  document.body.append(reviewsOverlay);
+  const closeReviews = () => { reviewsOverlay.classList.remove("is-open"); document.body.classList.remove("reviews-open"); reviewsButton.focus(); };
+  reviewsButton.addEventListener("click", () => { reviewsOverlay.classList.add("is-open"); document.body.classList.add("reviews-open"); reviewsOverlay.querySelector(".reviews-back").focus(); });
+  reviewsOverlay.querySelector(".reviews-back").addEventListener("click", closeReviews);
+  reviewsOverlay.addEventListener("click", event => { if (event.target === reviewsOverlay) closeReviews(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && reviewsOverlay.classList.contains("is-open")) closeReviews(); });
+
+  const windowEl = reviewsOverlay.querySelector("#review-window");
+  const track = reviewsOverlay.querySelector("#review-track");
+  let reviewAnimationStarted = false;
   if (windowEl && track) {
     const originals = [...track.children];
-    originals.forEach(card => track.append(card.cloneNode(true)));
-    let offset = 0, dragging = false, startY = 0, startOffset = 0, pausedUntil = 0;
-    const limit = () => track.scrollHeight / 2;
-    const paint = () => { track.style.transform = `translateY(${-offset}px)`; };
-    const pause = () => { pausedUntil = performance.now() + 3600; };
-    const down = y => { dragging = true; startY = y; startOffset = offset; pause(); windowEl.classList.add('dragging'); };
-    const move = y => { if (!dragging) return; offset = (startOffset - (y - startY) + limit()) % limit(); paint(); };
-    const up = () => { dragging = false; windowEl.classList.remove('dragging'); };
-    windowEl.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; windowEl.setPointerCapture(e.pointerId); down(e.clientY); });
-    windowEl.addEventListener('pointermove', e => move(e.clientY));
-    windowEl.addEventListener('pointerup', up);
-    windowEl.addEventListener('pointercancel', up);
-    windowEl.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); offset = (offset + (e.key === 'ArrowDown' ? 48 : -48) + limit()) % limit(); paint(); pause(); }
-    });
-    let last = performance.now();
-    const tick = now => { const delta = Math.min(now - last, 50); last = now; if (!dragging && now > pausedUntil) { offset = (offset + delta * 0.014 + limit()) % limit(); paint(); } requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
+    let offset = 0, dragging = false, startY = 0, startOffset = 0, pausedUntil = 0, last = 0, loopHeight = 0;
+    const measure = () => { loopHeight = originals.reduce((height, card) => height + card.getBoundingClientRect().height, 0); return loopHeight; };
+    const paint = () => { track.style.transform = "translateY(" + (-offset) + "px)"; };
+    const pause = () => { pausedUntil = performance.now() + 2800; };
+    const down = y => { dragging = true; startY = y; startOffset = offset; pause(); windowEl.classList.add("dragging"); };
+    const move = y => { if (!dragging || !loopHeight) return; offset = (startOffset - (y - startY) + loopHeight) % loopHeight; paint(); };
+    const up = () => { dragging = false; windowEl.classList.remove("dragging"); };
+    windowEl.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; windowEl.setPointerCapture(e.pointerId); down(e.clientY); });
+    windowEl.addEventListener("pointermove", e => move(e.clientY));
+    windowEl.addEventListener("pointerup", up); windowEl.addEventListener("pointercancel", up);
+    windowEl.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!loopHeight) measure(); offset = (offset + (e.key === "ArrowDown" ? 48 : -48) + loopHeight) % loopHeight; paint(); pause(); } });
+    const tick = now => { const delta = Math.min(now - last, 50); last = now; if (!dragging && now > pausedUntil && loopHeight) { offset = (offset + delta * 0.025) % loopHeight; paint(); } requestAnimationFrame(tick); };
+    const startAutoScroll = () => { if (reviewAnimationStarted) return; reviewAnimationStarted = true; requestAnimationFrame(() => { measure(); originals.forEach(card => track.append(card.cloneNode(true))); measure(); last = performance.now(); requestAnimationFrame(tick); }); };
+    reviewsButton.addEventListener("click", startAutoScroll);
   }
 
   document.querySelector('#contact-form')?.addEventListener('submit', event => {
@@ -210,11 +237,13 @@
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const eventType = String(data.get('event') || 'Ej angivet');
+    const eventDate = String(data.get('date') || 'Ej angivet');
+    const eventTime = String(data.get('time') || 'Ej angivet');
     const message = String(data.get('message') || '').trim();
     const subject = `Bokningsförfrågan från ${name}`;
-    const body = `Namn: ${name}\nE-post: ${email}\nTyp av evenemang: ${eventType}\n\nMeddelande:\n${message}`;
+    const body = `Namn: ${name}\nE-post: ${email}\nTyp av evenemang: ${eventType}\nDatum: ${eventDate}\nTid: ${eventTime}\n\nMeddelande:\n${message}`;
     document.querySelector('#form-status').textContent = 'Ditt mejlprogram öppnas med förfrågan ifylld. Tryck på Skicka där för att mejlet ska komma fram.';
-    window.location.href = `mailto:lowe.flemstrom@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:swepoprecords@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
   const headerPlayButton = document.querySelector('#header-player-toggle');
@@ -225,13 +254,61 @@
   const nextTrackButton = document.querySelector('#track-next');
   if (siteAudio && trackSelect) {
     const audioSource = siteAudio.querySelector('source');
-    trackSelect.addEventListener('change', () => {
+    const wavChunks = {
+      'assets/audio/kom-helena.wav': [
+        'assets/audio/chunks/kom-helena.wav.part01',
+        'assets/audio/chunks/kom-helena.wav.part02',
+        'assets/audio/chunks/kom-helena.wav.part03',
+        'assets/audio/chunks/kom-helena.wav.part04',
+        'assets/audio/chunks/kom-helena.wav.part05',
+        'assets/audio/chunks/kom-helena.wav.part06',
+        'assets/audio/chunks/kom-helena.wav.part07',
+        'assets/audio/chunks/kom-helena.wav.part08'
+      ],
+      'assets/audio/det-kunde-varit-varre.wav': [
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part01',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part02',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part03',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part04',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part05',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part06',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part07',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part08'
+      ]
+    };
+    let activeAudioUrl = null;
+    let audioLoadVersion = 0;
+    trackSelect.addEventListener('change', async () => {
+      const loadVersion = ++audioLoadVersion;
       const shouldResume = !siteAudio.paused;
+      const trackPath = trackSelect.value;
       siteAudio.pause();
-      audioSource.src = trackSelect.value;
-      if (trackTitle) trackTitle.textContent = trackSelect.selectedOptions[0].textContent;
-      siteAudio.load();
-      if (shouldResume) siteAudio.play().catch(() => {});
+      try {
+        let nextSource = trackPath;
+        if (wavChunks[trackPath]) {
+          const responses = await Promise.all(wavChunks[trackPath].map(path => fetch(path)));
+          const failedResponse = responses.find(response => !response.ok);
+          if (failedResponse) throw new Error('Kunde inte hämta alla ljuddelar.');
+          const parts = await Promise.all(responses.map(response => response.arrayBuffer()));
+          if (loadVersion !== audioLoadVersion) return;
+          nextSource = URL.createObjectURL(new Blob(parts, { type: 'audio/wav' }));
+          audioSource.type = 'audio/wav';
+        } else {
+          audioSource.type = 'audio/mp4';
+        }
+        if (loadVersion !== audioLoadVersion) {
+          if (nextSource.startsWith('blob:')) URL.revokeObjectURL(nextSource);
+          return;
+        }
+        if (activeAudioUrl) URL.revokeObjectURL(activeAudioUrl);
+        activeAudioUrl = nextSource.startsWith('blob:') ? nextSource : null;
+        audioSource.src = nextSource;
+        if (trackTitle) trackTitle.textContent = trackSelect.selectedOptions[0].textContent;
+        siteAudio.load();
+        if (shouldResume) siteAudio.play().catch(() => {});
+      } catch (error) {
+        if (loadVersion === audioLoadVersion) console.error('Kunde inte ladda vald låt:', error);
+      }
     });
     const moveTrack = direction => {
       trackSelect.selectedIndex = (trackSelect.selectedIndex + direction + trackSelect.options.length) % trackSelect.options.length;
@@ -256,5 +333,32 @@
     siteAudio.addEventListener('pause', reflectPlayback);
     siteAudio.addEventListener('ended', reflectPlayback);
   }
-})();
 
+  // LIVE_VIDEO_DIALOG_HANDLER
+  const liveDialog = document.getElementById('live-video-dialog');
+  const liveVideo = document.getElementById('live-video-player');
+  const liveSource = document.getElementById('live-video-source');
+  const liveDialogClose = document.querySelector('.live-video-dialog-close');
+  if (liveDialog && liveVideo && liveSource) {
+    document.querySelectorAll('.live-video-card[data-video-src]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const image = card.querySelector('img');
+        liveVideo.poster = image ? image.currentSrc || image.src : '';
+        liveSource.src = card.dataset.videoSrc;
+        liveVideo.load();
+        liveDialog.showModal();
+        liveVideo.play().catch(() => {});
+      });
+    });
+    liveDialogClose?.addEventListener('click', () => liveDialog.close());
+    liveDialog.addEventListener('click', (event) => {
+      if (event.target === liveDialog) liveDialog.close();
+    });
+    liveDialog.addEventListener('close', () => {
+      liveVideo.pause();
+      liveSource.removeAttribute('src');
+      liveVideo.removeAttribute('poster');
+      liveVideo.load();
+    });
+  }
+})();
