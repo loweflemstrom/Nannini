@@ -1,4 +1,5 @@
 const MOBILE_ORIGIN = "https://mobile-responsive-nannini.lowe-flemstrom.workers.dev";
+const SHARED_ASSET_ORIGIN = "https://raw.githubusercontent.com/loweflemstrom/Nannini/mobile-responsive/";
 
 function isMobile(request) {
   const hint = request.headers.get("sec-ch-ua-mobile");
@@ -30,9 +31,7 @@ export default {
       incomingUrl.pathname === "/brollop2-live-thumbnail.jpg";
     if (!isMobile(request) && isSharedMobileAsset) {
       try {
-        const sharedAssetUrl = new URL(incomingUrl.pathname + incomingUrl.search, MOBILE_ORIGIN);
-        // Use the same device cache key as the mobile site so its static assets resolve.
-        sharedAssetUrl.searchParams.set("__device", "mobile");
+        const sharedAssetUrl = new URL(incomingUrl.pathname.replace(/^\//, ""), SHARED_ASSET_ORIGIN);
         return withDeviceVary(await fetch(new Request(sharedAssetUrl, request)));
       } catch {
         return withDeviceVary(await env.ASSETS.fetch(request));
