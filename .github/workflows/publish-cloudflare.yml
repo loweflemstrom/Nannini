@@ -1,0 +1,41 @@
+name: Publicera Desktop + Mobil
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloudflare-site-publish
+  cancel-in-progress: false
+
+jobs:
+  trigger-cloudflare-builds:
+    name: Starta Cloudflare-byggen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hämta webbplatsen
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Ställ in publiceringskonto
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Starta mobilbygget
+        run: |
+          git fetch origin mobile-responsive
+          git checkout -B publish-mobile FETCH_HEAD
+          git commit --allow-empty -m "Publish mobile site through Cloudflare"
+          git push origin HEAD:mobile-responsive
+
+      - name: Starta desktopbygget
+        run: |
+          git fetch origin main
+          git checkout -B publish-desktop FETCH_HEAD
+          git commit --allow-empty -m "Publish desktop site through Cloudflare"
+          git push origin HEAD:main
