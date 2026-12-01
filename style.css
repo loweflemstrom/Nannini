@@ -2320,3 +2320,15 @@ body.page-mode .page-view[data-view="om"] {
     padding: 8px !important;
   }
 }
+
+
+/* Let the Live thumbnail fill the entire height of its card. */
+body.page-mode .page-view[data-view="live"] .live-video-card {
+  align-items: stretch !important;
+}
+body.page-mode .page-view[data-view="live"] .live-video-card > img {
+  align-self: stretch !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+}
