@@ -30,17 +30,10 @@ export default {
       incomingUrl.pathname === "/brollop2-live-thumbnail.jpg";
     if (!isMobile(request) && isSharedMobileAsset) {
       try {
-        const sharedAssetUrl = new URL(incomingUrl.pathname, MOBILE_ORIGIN);
-        const headers = new Headers();
-        for (const name of ["range", "if-range", "if-none-match", "if-modified-since"]) {
-          const value = request.headers.get(name);
-          if (value) headers.set(name, value);
-        }
-        const sharedRequest = new Request(sharedAssetUrl.toString(), {
-          method: request.method,
-          headers
-        });
-        return withDeviceVary(await fetch(sharedRequest));
+        const sharedAssetUrl = new URL(incomingUrl.pathname + incomingUrl.search, MOBILE_ORIGIN);
+        // Use the same device cache key as the mobile site so its static assets resolve.
+        sharedAssetUrl.searchParams.set("__device", "mobile");
+        return withDeviceVary(await fetch(new Request(sharedAssetUrl, request)));
       } catch {
         return withDeviceVary(await env.ASSETS.fetch(request));
       }
