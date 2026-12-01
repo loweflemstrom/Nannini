@@ -30,9 +30,17 @@ export default {
       incomingUrl.pathname === "/brollop2-live-thumbnail.jpg";
     if (!isMobile(request) && isSharedMobileAsset) {
       try {
-        const sharedAssetUrl = new URL(incomingUrl.pathname + incomingUrl.search, MOBILE_ORIGIN);
-        sharedAssetUrl.searchParams.set("__device", "desktop-shared");
-        return withDeviceVary(await fetch(new Request(sharedAssetUrl, request)));
+        const sharedAssetUrl = new URL(incomingUrl.pathname, MOBILE_ORIGIN);
+        const headers = new Headers();
+        for (const name of ["range", "if-range", "if-none-match", "if-modified-since"]) {
+          const value = request.headers.get(name);
+          if (value) headers.set(name, value);
+        }
+        const sharedRequest = new Request(sharedAssetUrl.toString(), {
+          method: request.method,
+          headers
+        });
+        return withDeviceVary(await fetch(sharedRequest));
       } catch {
         return withDeviceVary(await env.ASSETS.fetch(request));
       }
