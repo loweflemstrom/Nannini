@@ -2402,3 +2402,41 @@ body.page-mode .page-view[data-view="live"] .live-video-card > .live-video-play 
     padding-bottom: 85px !important;
   }
 }
+
+
+/* Restore comfortable portrait mobile heights for Live cards and booking fields. */
+@media (max-width: 800px) and (orientation: portrait) {
+  body.page-mode .page-view[data-view="live"] .live-video-list {
+    flex: 1 0 auto !important;
+    height: auto !important;
+    grid-template-rows: repeat(3, minmax(125px, 1fr)) !important;
+    gap: 10px !important;
+  }
+  body.page-mode .page-view[data-view="live"] .live-video-card {
+    min-height: 125px !important;
+  }
+
+  body.page-mode .page-view[data-view="kontakt"] .contact-section {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr) !important;
+    gap: 12px !important;
+    padding-top: 16px !important;
+    padding-bottom: 18px !important;
+  }
+  body.page-mode .page-view[data-view="kontakt"] .contact-form {
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  body.page-mode .page-view[data-view="kontakt"] .contact-form input,
+  body.page-mode .page-view[data-view="kontakt"] .contact-form select,
+  body.page-mode .page-view[data-view="kontakt"] .contact-form textarea {
+    min-height: 42px !important;
+    padding: 7px 0 !important;
+    font-size: 14px !important;
+  }
+  body.page-mode .page-view[data-view="kontakt"] .contact-form textarea {
+    height: 64px !important;
+  }
+  body.page-mode .page-view[data-view="kontakt"] .contact-form .button {
+    min-height: 42px !important;
+  }
+}
