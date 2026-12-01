@@ -2513,3 +2513,85 @@ body.page-mode .page-view[data-view="kontakt"] .contact-form .form-row {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* Consistent Spotify placement on dedicated event pages and embedded Live playback. */
+body.page-mode .brand-group .spotify-header {
+  display: inline-flex !important;
+  position: static !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 32px !important;
+  margin: 0 0 0 10px !important;
+  padding: 0 !important;
+  flex: none !important;
+}
+body.page-mode .brand-group .spotify-header svg {
+  width: 26px !important;
+  height: 26px !important;
+}
+body.page-mode .page-view[data-view="live"] button.live-video-card {
+  appearance: none;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+body.page-mode .page-view[data-view="live"] button.live-video-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(34,34,31,.12);
+}
+.live-video-dialog {
+  position: fixed;
+  width: min(94vw, 1000px);
+  max-width: none;
+  max-height: 92svh;
+  padding: 52px 16px 16px;
+  overflow: visible;
+  border: 1px solid #5b5952;
+  background: #171715;
+  color: #fff;
+  box-shadow: 0 18px 70px rgba(0,0,0,.5);
+}
+.live-video-dialog::backdrop { background: rgba(15,15,14,.82); }
+.live-video-dialog video {
+  display: block;
+  width: 100%;
+  max-height: calc(92svh - 72px);
+  background: #000;
+  object-fit: contain;
+}
+.live-video-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #171715;
+  font: 28px/1 var(--sans);
+  cursor: pointer;
+}
+body.wedding-page {
+  height: auto !important;
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body.page-mode.wedding-page main {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+body.page-mode.wedding-page main .hero {
+  height: auto !important;
+  min-height: calc(100svh + 180px) !important;
+  max-height: none !important;
+  overflow: hidden;
+}

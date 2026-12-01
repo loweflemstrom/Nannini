@@ -333,5 +333,32 @@
     siteAudio.addEventListener('pause', reflectPlayback);
     siteAudio.addEventListener('ended', reflectPlayback);
   }
-})();
 
+  // LIVE_VIDEO_DIALOG_HANDLER
+  const liveDialog = document.getElementById('live-video-dialog');
+  const liveVideo = document.getElementById('live-video-player');
+  const liveSource = document.getElementById('live-video-source');
+  const liveDialogClose = document.querySelector('.live-video-dialog-close');
+  if (liveDialog && liveVideo && liveSource) {
+    document.querySelectorAll('.live-video-card[data-video-src]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const image = card.querySelector('img');
+        liveVideo.poster = image ? image.currentSrc || image.src : '';
+        liveSource.src = card.dataset.videoSrc;
+        liveVideo.load();
+        liveDialog.showModal();
+        liveVideo.play().catch(() => {});
+      });
+    });
+    liveDialogClose?.addEventListener('click', () => liveDialog.close());
+    liveDialog.addEventListener('click', (event) => {
+      if (event.target === liveDialog) liveDialog.close();
+    });
+    liveDialog.addEventListener('close', () => {
+      liveVideo.pause();
+      liveSource.removeAttribute('src');
+      liveVideo.removeAttribute('poster');
+      liveVideo.load();
+    });
+  }
+})();
