@@ -23,6 +23,21 @@ function withDeviceVary(response) {
 
 export default {
   async fetch(request, env) {
+    const incomingUrl = new URL(request.url);
+    const isSharedMobileAsset =
+      incomingUrl.pathname.startsWith("/assets/audio/") ||
+      incomingUrl.pathname === "/brollop-live-thumbnail.jpg" ||
+      incomingUrl.pathname === "/brollop2-live-thumbnail.jpg";
+    if (!isMobile(request) && isSharedMobileAsset) {
+      try {
+        const sharedAssetUrl = new URL(incomingUrl.pathname + incomingUrl.search, MOBILE_ORIGIN);
+        sharedAssetUrl.searchParams.set("__device", "desktop-shared");
+        return withDeviceVary(await fetch(new Request(sharedAssetUrl, request)));
+      } catch {
+        return withDeviceVary(await env.ASSETS.fetch(request));
+      }
+    }
+
     if (!isMobile(request)) {
       return withDeviceVary(await env.ASSETS.fetch(request));
     }

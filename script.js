@@ -159,10 +159,6 @@
   dropdowns.forEach(dropdown => {
     const dropdownButton = dropdown.querySelector('.dropdown-toggle');
     dropdownButton?.addEventListener('click', () => {
-      if (dropdown.classList.contains('events-dropdown') && !views.length) {
-        window.location.assign('index.html?view=evenemang');
-        return;
-      }
       const open = !dropdown.classList.contains('open');
       dropdowns.forEach(other => {
         other.classList.toggle('open', other === dropdown && open);
@@ -214,7 +210,7 @@
     const subject = `Bokningsförfrågan från ${name}`;
     const body = `Namn: ${name}\nE-post: ${email}\nTyp av evenemang: ${eventType}\n\nMeddelande:\n${message}`;
     document.querySelector('#form-status').textContent = 'Ditt mejlprogram öppnas med förfrågan ifylld. Tryck på Skicka där för att mejlet ska komma fram.';
-    window.location.href = `mailto:lowe.flemstrom@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:swepoprecords@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
   const headerPlayButton = document.querySelector('#header-player-toggle');
@@ -225,20 +221,75 @@
   const nextTrackButton = document.querySelector('#track-next');
   if (siteAudio && trackSelect) {
     const audioSource = siteAudio.querySelector('source');
-    trackSelect.addEventListener('change', () => {
+    const wavChunks = {
+      'assets/audio/kom-helena.wav': [
+        'assets/audio/chunks/kom-helena.wav.part01',
+        'assets/audio/chunks/kom-helena.wav.part02',
+        'assets/audio/chunks/kom-helena.wav.part03',
+        'assets/audio/chunks/kom-helena.wav.part04',
+        'assets/audio/chunks/kom-helena.wav.part05',
+        'assets/audio/chunks/kom-helena.wav.part06',
+        'assets/audio/chunks/kom-helena.wav.part07',
+        'assets/audio/chunks/kom-helena.wav.part08'
+      ],
+      'assets/audio/det-kunde-varit-varre.wav': [
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part01',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part02',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part03',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part04',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part05',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part06',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part07',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part08'
+      ]
+    };
+    let activeAudioUrl = null;
+    let audioLoadVersion = 0;
+    trackSelect.addEventListener('change', async () => {
+      const loadVersion = ++audioLoadVersion;
       const shouldResume = !siteAudio.paused;
+      const trackPath = trackSelect.value;
       siteAudio.pause();
-      audioSource.src = trackSelect.value;
-      if (trackTitle) trackTitle.textContent = trackSelect.selectedOptions[0].textContent;
-      siteAudio.load();
-      if (shouldResume) siteAudio.play().catch(() => {});
+      try {
+        let nextSource = trackPath;
+        if (wavChunks[trackPath]) {
+          const responses = await Promise.all(wavChunks[trackPath].map(path => fetch(path)));
+          const failedResponse = responses.find(response => !response.ok);
+          if (failedResponse) throw new Error('Kunde inte hämta alla ljuddelar.');
+          const parts = await Promise.all(responses.map(response => response.arrayBuffer()));
+          if (loadVersion !== audioLoadVersion) return;
+          nextSource = URL.createObjectURL(new Blob(parts, { type: 'audio/wav' }));
+          audioSource.type = 'audio/wav';
+        } else {
+          audioSource.type = 'audio/mp4';
+        }
+        if (loadVersion !== audioLoadVersion) {
+          if (nextSource.startsWith('blob:')) URL.revokeObjectURL(nextSource);
+          return;
+        }
+        if (activeAudioUrl) URL.revokeObjectURL(activeAudioUrl);
+        activeAudioUrl = nextSource.startsWith('blob:') ? nextSource : null;
+        audioSource.src = nextSource;
+        if (trackTitle) trackTitle.textContent = trackSelect.selectedOptions[0].textContent;
+        siteAudio.load();
+        if (shouldResume) siteAudio.play().catch(() => {});
+      } catch (error) {
+        if (loadVersion === audioLoadVersion) console.error('Kunde inte ladda vald låt:', error);
+      }
     });
-    const moveTrack = direction => {
-      trackSelect.selectedIndex = (trackSelect.selectedIndex + direction + trackSelect.options.length) % trackSelect.options.length;
+    const chooseRandomTrack = () => {
+      if (!trackSelect.options.length) return;
+      const currentIndex = trackSelect.selectedIndex;
+      let nextIndex = Math.floor(Math.random() * trackSelect.options.length);
+      if (trackSelect.options.length > 1 && nextIndex === currentIndex) {
+        nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (trackSelect.options.length - 1))) % trackSelect.options.length;
+      }
+      siteAudio.addEventListener('canplay', () => siteAudio.play().catch(() => {}), { once: true });
+      trackSelect.selectedIndex = nextIndex;
       trackSelect.dispatchEvent(new Event('change', { bubbles: true }));
     };
-    previousTrackButton?.addEventListener('click', () => moveTrack(-1));
-    nextTrackButton?.addEventListener('click', () => moveTrack(1));
+    previousTrackButton?.addEventListener('click', chooseRandomTrack);
+    nextTrackButton?.addEventListener('click', chooseRandomTrack);
   }
   if (headerPlayButton && siteAudio) {
     const reflectPlayback = () => {
@@ -249,12 +300,57 @@
       headerPlayButton.setAttribute('title', playing ? 'Pausa musiken' : 'Spela musik');
     };
     headerPlayButton.addEventListener('click', () => {
-      if (siteAudio.paused) siteAudio.play().catch(() => {});
-      else siteAudio.pause();
+      if (!siteAudio.paused) {
+        siteAudio.pause();
+      } else if (siteAudio.currentTime > 0 && !siteAudio.ended) {
+        siteAudio.play().catch(() => {});
+      } else {
+        const chooseRandomTrack = () => {
+          if (!trackSelect?.options.length) return siteAudio.play().catch(() => {});
+          const currentIndex = trackSelect.selectedIndex;
+          let nextIndex = Math.floor(Math.random() * trackSelect.options.length);
+          if (trackSelect.options.length > 1 && nextIndex === currentIndex) {
+            nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (trackSelect.options.length - 1))) % trackSelect.options.length;
+          }
+          siteAudio.addEventListener('canplay', () => siteAudio.play().catch(() => {}), { once: true });
+          trackSelect.selectedIndex = nextIndex;
+          trackSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        chooseRandomTrack();
+      }
     });
     siteAudio.addEventListener('play', reflectPlayback);
     siteAudio.addEventListener('pause', reflectPlayback);
     siteAudio.addEventListener('ended', reflectPlayback);
   }
+
+  // LIVE_VIDEO_DIALOG_HANDLER
+  const liveDialog = document.getElementById('live-video-dialog');
+  const liveVideo = document.getElementById('live-video-player');
+  const liveSource = document.getElementById('live-video-source');
+  const liveDialogClose = document.querySelector('.live-video-dialog-close');
+  if (liveDialog && liveVideo && liveSource) {
+    document.querySelectorAll('.live-video-card[data-video-src]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const image = card.querySelector('img');
+        liveVideo.poster = image ? image.currentSrc || image.src : '';
+        liveSource.src = card.dataset.videoSrc;
+        liveVideo.load();
+        liveDialog.showModal();
+        liveVideo.play().catch(() => {});
+      });
+    });
+    liveDialogClose?.addEventListener('click', () => liveDialog.close());
+    liveDialog.addEventListener('click', (event) => {
+      if (event.target === liveDialog) liveDialog.close();
+    });
+    liveDialog.addEventListener('close', () => {
+      liveVideo.pause();
+      liveSource.removeAttribute('src');
+      liveVideo.removeAttribute('poster');
+      liveVideo.load();
+    });
+  }
+
 })();
 

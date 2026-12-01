@@ -866,3 +866,135 @@ body.page-mode .page-view[data-view="kontakt"] .contact-form textarea {
     padding-bottom: 260px;
   }
 }
+/* Desktop presentation: keep the full-width design clear of the fixed review panel. */
+@media (min-width: 801px) {
+  body.page-mode .page-stage {
+    height: calc(100vh - 112px);
+    min-height: 600px;
+    margin-right: 300px;
+  }
+  body.page-mode .page-view[data-view="home"] .hero-content {
+    top: 52%;
+    transform: translateY(-48%);
+  }
+  body.page-mode .page-view[data-view="home"] .hero .eyebrow {
+    margin-bottom: 12px;
+  }
+  body.page-mode .page-view[data-view="om"] .intro.section-grid {
+    min-height: 100%;
+    padding: clamp(30px, 5vh, 58px) 7% 36px 6%;
+    grid-template-columns: minmax(0, .7fr) minmax(270px, 1fr);
+    gap: clamp(12px, 2vw, 28px);
+    align-items: center;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-guitar {
+    left: 19%;
+    height: 100%;
+    top: 0;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy {
+    grid-column: 2;
+    margin-left: -22px;
+    max-width: 440px;
+    padding-right: 8px;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-feature {
+    width: 100%;
+    padding-inline: clamp(30px, 6vw, 80px);
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 70px);
+    text-align: left;
+  }
+  body.page-mode .page-view[data-view="repertoar"] .music-overview {
+    width: 100%;
+    padding-inline: clamp(30px, 7vw, 90px);
+  }
+  body.page-mode .page-view[data-view="repertoar"] .text-link {
+    white-space: nowrap;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .events-section {
+    min-height: 100%;
+    padding: clamp(28px, 4vh, 48px) clamp(30px, 6vw, 80px) 48px;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .event-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .event-card {
+    height: clamp(170px, 26vh, 270px);
+  }
+  body.page-mode .page-view[data-view="live"] .live-videos {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: clamp(22px, 3vh, 38px) clamp(26px, 5vw, 68px);
+    display: flex;
+    flex-direction: column;
+  }
+  body.page-mode .page-view[data-view="live"] .live-videos h2 {
+    margin: 0 0 clamp(12px, 2vh, 22px);
+    font-size: clamp(32px, 4vw, 54px);
+  }
+  body.page-mode .page-view[data-view="live"] .live-video-list {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 1.4vh, 14px);
+  }
+  body.page-mode .page-view[data-view="live"] .live-video-card {
+    min-height: 0;
+    grid-template-columns: minmax(150px, 32%) minmax(0, 1fr) 54px;
+  }
+  body.page-mode .page-view[data-view="live"] .live-video-card > img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 4% clamp(28px, 5vw, 65px);
+    grid-template-columns: minmax(0, 1fr);
+    background: url("own-music-panorama.png") center / cover no-repeat;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-portrait {
+    display: none;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music-player {
+    grid-column: 1;
+    justify-self: end;
+    width: min(440px, 46%);
+    margin-right: 5%;
+  }
+  body.page-mode .page-view[data-view="kontakt"] .contact-section {
+    min-height: 100%;
+    padding: clamp(26px, 4vh, 50px) clamp(30px, 6vw, 80px);
+    grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr);
+    gap: clamp(28px, 5vw, 68px);
+  }
+  .live-video-dialog {
+    width: min(1000px, 90vw);
+    max-width: 90vw;
+    max-height: 88vh;
+    padding: 48px 0 0;
+    border: 0;
+    background: #111;
+    color: #fff;
+  }
+  .live-video-dialog::backdrop { background: rgba(15, 15, 14, .82); }
+  .live-video-dialog video { display: block; width: 100%; max-height: calc(88vh - 48px); background: #000; }
+  .live-video-dialog-close {
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    color: white;
+    font: 32px/1 var(--sans);
+    cursor: pointer;
+  }
+}
