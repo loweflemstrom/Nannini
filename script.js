@@ -254,13 +254,61 @@
   const nextTrackButton = document.querySelector('#track-next');
   if (siteAudio && trackSelect) {
     const audioSource = siteAudio.querySelector('source');
-    trackSelect.addEventListener('change', () => {
+    const wavChunks = {
+      'assets/audio/kom-helena.wav': [
+        'assets/audio/chunks/kom-helena.wav.part01',
+        'assets/audio/chunks/kom-helena.wav.part02',
+        'assets/audio/chunks/kom-helena.wav.part03',
+        'assets/audio/chunks/kom-helena.wav.part04',
+        'assets/audio/chunks/kom-helena.wav.part05',
+        'assets/audio/chunks/kom-helena.wav.part06',
+        'assets/audio/chunks/kom-helena.wav.part07',
+        'assets/audio/chunks/kom-helena.wav.part08'
+      ],
+      'assets/audio/det-kunde-varit-varre.wav': [
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part01',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part02',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part03',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part04',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part05',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part06',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part07',
+        'assets/audio/chunks/det-kunde-varit-varre.wav.part08'
+      ]
+    };
+    let activeAudioUrl = null;
+    let audioLoadVersion = 0;
+    trackSelect.addEventListener('change', async () => {
+      const loadVersion = ++audioLoadVersion;
       const shouldResume = !siteAudio.paused;
+      const trackPath = trackSelect.value;
       siteAudio.pause();
-      audioSource.src = trackSelect.value;
-      if (trackTitle) trackTitle.textContent = trackSelect.selectedOptions[0].textContent;
-      siteAudio.load();
-      if (shouldResume) siteAudio.play().catch(() => {});
+      try {
+        let nextSource = trackPath;
+        if (wavChunks[trackPath]) {
+          const responses = await Promise.all(wavChunks[trackPath].map(path => fetch(path)));
+          const failedResponse = responses.find(response => !response.ok);
+          if (failedResponse) throw new Error('Kunde inte hämta alla ljuddelar.');
+          const parts = await Promise.all(responses.map(response => response.arrayBuffer()));
+          if (loadVersion !== audioLoadVersion) return;
+          nextSource = URL.createObjectURL(new Blob(parts, { type: 'audio/wav' }));
+          audioSource.type = 'audio/wav';
+        } else {
+          audioSource.type = 'audio/mp4';
+        }
+        if (loadVersion !== audioLoadVersion) {
+          if (nextSource.startsWith('blob:')) URL.revokeObjectURL(nextSource);
+          return;
+        }
+        if (activeAudioUrl) URL.revokeObjectURL(activeAudioUrl);
+        activeAudioUrl = nextSource.startsWith('blob:') ? nextSource : null;
+        audioSource.src = nextSource;
+        if (trackTitle) trackTitle.textContent = trackSelect.selectedOptions[0].textContent;
+        siteAudio.load();
+        if (shouldResume) siteAudio.play().catch(() => {});
+      } catch (error) {
+        if (loadVersion === audioLoadVersion) console.error('Kunde inte ladda vald låt:', error);
+      }
     });
     const moveTrack = direction => {
       trackSelect.selectedIndex = (trackSelect.selectedIndex + direction + trackSelect.options.length) % trackSelect.options.length;
