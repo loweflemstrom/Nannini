@@ -2366,3 +2366,39 @@ body.page-mode .page-view[data-view="live"] .live-video-card > .live-video-play 
     width: 29% !important;
   }
 }
+
+
+/* Mobile detail-page spacing and scrolling refinements. */
+@media (max-width: 800px), (max-height: 600px) {
+  .event-detail-page .event-back {
+    bottom: 72px !important;
+  }
+  body.page-mode .page-view[data-view="eget-material"] .own-music {
+    padding-bottom: 28px !important;
+  }
+  body.page-mode .page-view[data-view="melodifestivalen"] .mello-feature {
+    padding-bottom: 30px !important;
+  }
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  body.page-mode .page-view[data-view="evenemang"] .events-section {
+    padding-bottom: 26px !important;
+  }
+  body.page-mode .page-view[data-view="evenemang"] .event-cards {
+    height: calc(100% - 50px) !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body.page-mode .page-view[data-view="repertoar"] {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding-bottom: 64px !important;
+    overscroll-behavior-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.page-mode .page-view[data-view="repertoar"] .music-overview {
+    height: auto !important;
+    min-height: 100% !important;
+    padding-bottom: 85px !important;
+  }
+}
