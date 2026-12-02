@@ -1154,3 +1154,12 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
     object-position: center 38% !important;
   }
 }
+
+/* Focus the first Live card on Micke, using the same Melodifestivalen photo as its page. */
+@media (min-width: 801px) {
+  body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(1) > img {
+    object-position: center 25% !important;
+    transform: scale(2.2);
+    transform-origin: right center;
+  }
+}
