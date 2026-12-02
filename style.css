@@ -1263,3 +1263,14 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
     white-space: normal;
   }
 }
+
+
+/* Start the Om Micke copy below the header on compact desktop windows. */
+@media (min-width: 801px) and (max-width: 1280px) {
+  body.page-mode .page-view[data-view="om"] .intro.section-grid {
+    align-items: start;
+  }
+  body.page-mode .page-view[data-view="om"] .intro-copy {
+    align-self: start;
+  }
+}
