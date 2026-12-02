@@ -1172,3 +1172,12 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
     transform-origin: right top;
   }
 }
+
+/* Isolate Micke on the Melodifestivalen still while keeping his face in frame. */
+@media (min-width: 801px) {
+  body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(1) > img {
+    object-position: center 10% !important;
+    transform: scaleX(2.1) scaleY(1.3);
+    transform-origin: right top;
+  }
+}
