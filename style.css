@@ -1274,3 +1274,12 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
     align-self: start;
   }
 }
+
+
+/* Fit the visible guitar itself from the top to bottom of the desktop section. */
+@media (min-width: 801px) {
+  body.page-mode .page-view[data-view="om"] .intro-guitar {
+    top: -25%;
+    height: 150%;
+  }
+}
