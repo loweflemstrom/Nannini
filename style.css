@@ -1144,3 +1144,13 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
     z-index: 1;
   }
 }
+
+/* Fine-tune the Live photo crops on desktop: keep the Melodifestivalen faces clear and show more guests in wedding photo 3. */
+@media (min-width: 801px) {
+  body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(1) > img {
+    object-position: center 14% !important;
+  }
+  body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(3) > img {
+    object-position: center 38% !important;
+  }
+}
