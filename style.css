@@ -1093,7 +1093,7 @@ body.page-mode .page-view[data-view="kontakt"] .contact-form textarea {
 
 /* Keep the performer in frame across all three Live thumbnails. */
 body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(1) > img {
-  object-position: center 38% !important;
+  object-position: center 8% !important;
 }
 body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(2) > img {
   object-position: center 25% !important;
