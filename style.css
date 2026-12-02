@@ -1169,3 +1169,44 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
     transform: none !important;
   }
 }
+
+
+/* Keep the About text and guitar inside the space left of the fixed review rail. */
+@media (min-width: 801px) {
+  body.page-mode .page-view[data-view="om"] .intro.section-grid {
+    width: calc(100% - clamp(280px, 16vw, 330px));
+    height: auto;
+    min-height: 100%;
+    margin: 0;
+    padding: clamp(28px, 5vh, 58px) clamp(24px, 4vw, 72px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 2.5vw, 42px);
+    align-content: center;
+    align-items: center;
+  }
+
+  body.page-mode .page-view[data-view="om"] .intro-guitar {
+    left: 26%;
+    top: 50%;
+    width: min(24%, 310px);
+    height: auto;
+    max-height: 88%;
+    object-fit: contain;
+    transform: translateY(-50%) rotate(4deg);
+  }
+
+  body.page-mode .page-view[data-view="om"] .intro-copy {
+    grid-column: 2;
+    min-width: 0;
+    max-width: 520px;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: break-word;
+  }
+
+  body.page-mode .page-view[data-view="om"] .intro-promise {
+    max-width: 100%;
+    white-space: normal;
+    font-size: clamp(15px, 1vw, 18px);
+  }
+}
