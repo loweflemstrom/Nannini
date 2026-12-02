@@ -2595,3 +2595,12 @@ body.page-mode.wedding-page main .hero {
   max-height: none !important;
   overflow: hidden;
 }
+
+/* Keep the performer in frame across all three Live thumbnails. */
+body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(1) > img {
+  object-position: center 18% !important;
+}
+body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(2) > img,
+body.page-mode .page-view[data-view="live"] .live-video-card:nth-child(3) > img {
+  object-position: center 12% !important;
+}
