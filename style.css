@@ -1135,12 +1135,6 @@ html[data-initial-view="kontakt"] body.page-mode .page-view[data-view="kontakt"]
   body.event-detail-page.page-mode { min-height: 100svh; height: auto; overflow: auto !important; }
   body.event-detail-page.page-mode main:not(.page-stage) { height: auto !important; min-height: calc(100svh - 168px); overflow: visible !important; }
   body.event-detail-page.page-mode main:not(.page-stage) > .hero { height: calc(100svh - 168px); min-height: 500px; max-height: none; overflow: visible; }
-  /* At narrower desktop widths, place the guitar above the text instead of behind it. */
-  body.page-mode .page-view[data-view="om"] .intro.section-grid { height:auto; min-height:100%; align-content:start; grid-template-columns:minmax(0,1fr); gap:0; padding:34px clamp(28px,5vw,58px) 46px; }
-  body.page-mode .page-view[data-view="om"] .intro-image-placeholder { left:0; top:0; bottom:auto; width:100%; height:clamp(320px,47vh,410px); background:linear-gradient(180deg,rgba(17,17,17,.34),rgba(17,17,17,.08) 72%,transparent); }
-  body.page-mode .page-view[data-view="om"] .intro-guitar { left:4%; top:0; height:clamp(320px,47vh,410px); transform:rotate(4deg) scale(.94); }
-  body.page-mode .page-view[data-view="om"] .intro-copy { grid-column:1; width:100%; max-width:650px; margin:clamp(320px,47vh,410px) 0 0; padding:22px clamp(18px,3vw,34px); background:rgba(244,243,239,.91); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
-  body.page-mode .page-view[data-view="om"] .intro-promise { max-width:100%; white-space:normal; }
   /* Bring the player closer to Micke's picture and keep his face in frame. */
   body.page-mode .page-view[data-view="eget-material"] .own-music { width:100%; padding-inline:clamp(24px,4vw,60px); grid-template-columns:minmax(0,.88fr) minmax(300px,.92fr); gap:clamp(18px,2.5vw,36px); }
   body.page-mode .page-view[data-view="eget-material"] .own-music-portrait { width:46%; object-position:center 18%; }
@@ -1159,3 +1153,13 @@ html[data-initial-view="kontakt"] body.page-mode .page-view[data-view="kontakt"]
 .page-scroll-cue svg { width:16px; height:44px; fill:none; stroke:rgba(51,50,46,.78); stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; }
 .page-scroll-cue.is-horizontal svg { transform:rotate(90deg); }
 @media (max-width:800px) { .page-scroll-cue { display:none; } }
+
+
+@media (min-width: 801px) and (max-width: 1280px) {
+/* At narrower desktop widths, place the guitar above the text instead of behind it. */
+body.page-mode .page-view[data-view="om"] .intro.section-grid { height:auto; min-height:100%; align-content:start; grid-template-columns:minmax(0,1fr); gap:0; padding:34px clamp(28px,5vw,58px) 46px; }
+body.page-mode .page-view[data-view="om"] .intro-image-placeholder { left:0; top:0; bottom:auto; width:100%; height:clamp(320px,47vh,410px); background:linear-gradient(180deg,rgba(17,17,17,.34),rgba(17,17,17,.08) 72%,transparent); }
+body.page-mode .page-view[data-view="om"] .intro-guitar { left:4%; top:0; height:clamp(320px,47vh,410px); transform:rotate(4deg) scale(.94); }
+body.page-mode .page-view[data-view="om"] .intro-copy { grid-column:1; width:100%; max-width:650px; margin:clamp(320px,47vh,410px) 0 0; padding:22px clamp(18px,3vw,34px); background:rgba(244,243,239,.91); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+body.page-mode .page-view[data-view="om"] .intro-promise { max-width:100%; white-space:normal; }
+}
