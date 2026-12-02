@@ -1199,7 +1199,7 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
   body.page-mode .page-view[data-view="om"] .intro-copy {
     grid-column: 2;
     min-width: 0;
-    max-width: 520px;
+    max-width: clamp(300px, calc(34vw - 150px), 520px);
     margin: 0;
     padding: 0;
     overflow-wrap: break-word;
