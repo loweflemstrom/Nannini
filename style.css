@@ -1186,13 +1186,20 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
   }
 
   body.page-mode .page-view[data-view="om"] .intro-guitar {
-    left: 26%;
-    top: 50%;
-    width: min(24%, 310px);
-    height: auto;
-    max-height: 88%;
+    left: 23%;
+    top: -17%;
+    width: auto;
+    height: 134%;
+    max-width: none;
+    max-height: none;
     object-fit: contain;
-    transform: translateY(-50%) rotate(4deg);
+    transform: rotate(4deg) scale(1.03);
+  }
+
+  @media (max-width: 1100px) {
+    body.page-mode .page-view[data-view="om"] .intro-guitar {
+      left: 17%;
+    }
   }
 
   body.page-mode .page-view[data-view="om"] .intro-copy {
