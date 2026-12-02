@@ -10,6 +10,15 @@
     return viewNames.includes(requested) ? requested : (viewForHash[location.hash.slice(1)] || 'home');
   };
   let activeView = views.find(view => view.classList.contains('is-active'))?.dataset.view || 'home';
+  const pageScrollCue = document.querySelector('.page-scroll-cue');
+  const updatePageScrollCue = () => {
+    const active = views.find(view => view.classList.contains('is-active'));
+    const target = active || document.scrollingElement;
+    const vertical = Boolean(target && target.scrollHeight > target.clientHeight + 8);
+    const horizontal = Boolean(target && target.scrollWidth > target.clientWidth + 8);
+    pageScrollCue?.classList.toggle('is-visible', vertical || horizontal);
+    pageScrollCue?.classList.toggle('is-horizontal', !vertical && horizontal);
+  };
   let transitionVersion = 0;
   let smokeTimer = 0;
   let slideTimer = 0;
@@ -104,6 +113,7 @@
       history.pushState({ view: name }, '', hash);
     }
     next.scrollTop = 0;
+    updatePageScrollCue();
   };
 
   const activateViewImmediately = name => {
@@ -119,6 +129,8 @@
     });
     activeView = name;
     target.scrollTop = 0;
+    document.documentElement.removeAttribute('data-initial-view');
+    updatePageScrollCue();
     void pageStage?.offsetWidth;
     document.body.classList.remove('no-view-transition');
   };
@@ -149,6 +161,13 @@
       });
     });
   }
+
+  views.forEach(view => view.addEventListener('scroll', updatePageScrollCue, { passive: true }));
+  window.addEventListener('resize', updatePageScrollCue, { passive: true });
+  window.addEventListener('scroll', updatePageScrollCue, { passive: true });
+  window.addEventListener('load', updatePageScrollCue, { once: true });
+  document.fonts?.ready?.then(updatePageScrollCue);
+  updatePageScrollCue();
 
   menuButton?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
