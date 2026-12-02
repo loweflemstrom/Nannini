@@ -1114,52 +1114,33 @@ body.page-mode .page-view[data-view="live"] .live-video-card > img {
   object-position: center !important;
 }
 
-/* Select the requested page before first paint so event links never flash the hero. */
-html[data-initial-view]:not([data-initial-view="home"]) body.page-mode .page-view[data-view="home"] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-html[data-initial-view="om"] body.page-mode .page-view[data-view="om"] { z-index: 3; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
-html[data-initial-view="melodifestivalen"] body.page-mode .page-view[data-view="melodifestivalen"] { z-index: 3; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
-html[data-initial-view="repertoar"] body.page-mode .page-view[data-view="repertoar"] { z-index: 3; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
-html[data-initial-view="live"] body.page-mode .page-view[data-view="live"] { z-index: 3; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
-html[data-initial-view="eget-material"] body.page-mode .page-view[data-view="eget-material"] { z-index: 3; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
-html[data-initial-view="evenemang"] body.page-mode .page-view[data-view="evenemang"] { z-index: 3; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
-html[data-initial-view="kontakt"] body.page-mode .page-view[data-view="kontakt"] { z-index: 3; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
-
-/* Desktop pages keep a quiet native scroll bar whenever the viewport needs it. */
+/* Desktop Live thumbnails: fill each card from top to bottom. */
 @media (min-width: 801px) {
-  body.page-mode .page-stage { height: calc(100svh - 168px); min-height: 0; overflow: visible; }
-  body.page-mode .page-view { overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(73,72,67,.36) transparent; }
-  body.page-mode .page-view::-webkit-scrollbar { display: block; width: 7px; height: 7px; }
-  body.page-mode .page-view::-webkit-scrollbar-track { background: transparent; }
-  body.page-mode .page-view::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: rgba(73,72,67,.34); background-clip: padding-box; }
-  body.page-mode .page-view::-webkit-scrollbar-thumb:hover { background: rgba(73,72,67,.52); background-clip: padding-box; }
-  body.event-detail-page.page-mode { min-height: 100svh; height: auto; overflow: auto !important; }
-  body.event-detail-page.page-mode main:not(.page-stage) { height: auto !important; min-height: calc(100svh - 168px); overflow: visible !important; }
-  body.event-detail-page.page-mode main:not(.page-stage) > .hero { height: calc(100svh - 168px); min-height: 500px; max-height: none; overflow: visible; }
-  /* Bring the player closer to Micke's picture and keep his face in frame. */
-  body.page-mode .page-view[data-view="eget-material"] .own-music { width:100%; padding-inline:clamp(24px,4vw,60px); grid-template-columns:minmax(0,.88fr) minmax(300px,.92fr); gap:clamp(18px,2.5vw,36px); }
-  body.page-mode .page-view[data-view="eget-material"] .own-music-portrait { width:46%; object-position:center 18%; }
-  body.page-mode .page-stage:has(.page-view[data-view="eget-material"].is-active)::before { background-size:100% 100%,cover; background-position:center,left 24%; }
-  body.page-mode .page-view[data-view="eget-material"] .own-music-player { justify-self:start; max-width:460px; }
-  .page-scroll-cue, body.page-mode .page-stage + .page-scroll-cue, body.event-detail-page.page-mode .page-scroll-cue { right:calc(300px + 17px); }
-}
-@media (min-width:801px) and (max-width:1280px) {
-  body.page-mode .page-stage { margin-right:285px; }
-  body.page-mode .page-view[data-view="eget-material"] .own-music-portrait { width:48%; object-position:center 18%; }
-  body.page-mode .page-stage:has(.page-view[data-view="eget-material"].is-active)::before { right:-285px; background-position:center,left 20%; }
-  .page-scroll-cue, body.page-mode .page-stage + .page-scroll-cue, body.event-detail-page.page-mode .page-scroll-cue { right:calc(250px + 15px); }
-}
-.page-scroll-cue { position:fixed; z-index:22; top:52%; width:24px; height:58px; display:grid; place-items:center; opacity:0; pointer-events:none; transform:translateY(calc(-50% + 4px)); transition:opacity .32s ease,transform .32s ease; }
-.page-scroll-cue.is-visible { opacity:.48; transform:translateY(-50%); }
-.page-scroll-cue svg { width:16px; height:44px; fill:none; stroke:rgba(51,50,46,.78); stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; }
-.page-scroll-cue.is-horizontal svg { transform:rotate(90deg); }
-@media (max-width:800px) { .page-scroll-cue { display:none; } }
+  body.page-mode .page-view[data-view="live"] .live-video-card {
+    grid-template-columns: 34% minmax(0, 1fr) 54px;
+  }
 
+  body.page-mode .page-view[data-view="live"] .live-video-card > img {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 34%;
+    height: auto;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center !important;
+  }
 
-@media (min-width: 801px) and (max-width: 1600px) {
-/* At narrower desktop widths, place the guitar above the text instead of behind it. */
-body.page-mode .page-view[data-view="om"] .intro.section-grid { height:auto; min-height:100%; align-content:start; grid-template-columns:minmax(0,1fr); gap:0; padding:34px clamp(28px,5vw,58px) 46px; }
-body.page-mode .page-view[data-view="om"] .intro-image-placeholder { left:0; top:0; bottom:auto; width:100%; height:clamp(320px,47vh,410px); background:linear-gradient(180deg,rgba(17,17,17,.34),rgba(17,17,17,.08) 72%,transparent); }
-body.page-mode .page-view[data-view="om"] .intro-guitar { left:4%; top:0; height:clamp(320px,47vh,410px); transform:rotate(4deg) scale(.94); }
-body.page-mode .page-view[data-view="om"] .intro-copy { grid-column:1; width:100%; max-width:650px; margin:clamp(320px,47vh,410px) 0 0; padding:22px clamp(18px,3vw,34px); background:rgba(244,243,239,.91); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
-body.page-mode .page-view[data-view="om"] .intro-promise { max-width:100%; white-space:normal; }
+  body.page-mode .page-view[data-view="live"] .live-video-copy {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  body.page-mode .page-view[data-view="live"] .live-video-play {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
 }
