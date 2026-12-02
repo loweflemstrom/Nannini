@@ -1155,7 +1155,7 @@ html[data-initial-view="kontakt"] body.page-mode .page-view[data-view="kontakt"]
 @media (max-width:800px) { .page-scroll-cue { display:none; } }
 
 
-@media (min-width: 801px) and (max-width: 1280px) {
+@media (min-width: 801px) and (max-width: 1600px) {
 /* At narrower desktop widths, place the guitar above the text instead of behind it. */
 body.page-mode .page-view[data-view="om"] .intro.section-grid { height:auto; min-height:100%; align-content:start; grid-template-columns:minmax(0,1fr); gap:0; padding:34px clamp(28px,5vw,58px) 46px; }
 body.page-mode .page-view[data-view="om"] .intro-image-placeholder { left:0; top:0; bottom:auto; width:100%; height:clamp(320px,47vh,410px); background:linear-gradient(180deg,rgba(17,17,17,.34),rgba(17,17,17,.08) 72%,transparent); }
