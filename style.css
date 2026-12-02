@@ -1177,7 +1177,7 @@ body.page-mode .page-view[data-view="melodifestivalen"] .mello-photo img {
     width: 34%;
     height: 100%;
     object-fit: cover;
-    object-position: center 4% !important;
+    object-position: center 50% !important;
     transform: none !important;
   }
 }
