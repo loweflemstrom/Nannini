@@ -1,0 +1,8 @@
+{
+  "name": "nannini-mobile",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "."
+  },
+  "preview_urls": true
+}
